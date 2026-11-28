@@ -56,6 +56,12 @@ export default defineConfig({
       },
       {
         "slug": "guide/writing-analytics"
+      },
+      { 
+        "slug": "guide/code-snippets"
+      },
+      { 
+        "slug": "guide/math-chemistry-notation"
       }
     ]
   },
