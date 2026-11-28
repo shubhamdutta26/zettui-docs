@@ -1,4 +1,5 @@
 ---
+import Screenshot from "./Screenshot.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path}/`;
 const features = [
@@ -7,6 +8,8 @@ const features = [
   ['▤', 'Research toolkit', 'Zotero citations and research workflows.', 'guide/research-tools'],
   ['▥', 'Writing analytics', 'Explore your writing habits.', 'guide/writing-analytics'],
   ['◐', 'Make it yours', 'Themes and configurable layouts.', 'reference/themes'],
+  ['↗', 'Hands-on tutorials', 'Follow complete workflows using a demo vault.', 'tutorials/first-vault'],
+  ['▧', 'Interface gallery', 'Explore the workspace, pickers and writing dashboard.', 'tutorials/screenshots'],
   ['›_', 'Command reference', 'Shortcuts at your fingertips.', 'reference/keybindings'],
 ];
 ---
@@ -17,6 +20,7 @@ const features = [
     <a class="primary" href={url('getting-started/quick-start')}>Get started <span aria-hidden="true">→</span></a>
     <a class="secondary" href={url('getting-started/installation')}>Installation</a>
   </div>
+  <Screenshot name="workspace-dark" lightName="workspace-light" alt="Zettui workspace with file browser, Markdown editor and outline" caption="Zettui v0.8.1 workspace">
   <figure class="terminal" aria-label="Illustrative Zettui terminal interface">
     <div class="terminal-bar"><span aria-hidden="true">● ● ●</span><span>zettui — research vault</span></div>
     <div class="terminal-body">
@@ -26,6 +30,7 @@ const features = [
     <div class="terminal-footer">NORMAL　│　ideas.md　│　Markdown</div>
     <figcaption>Illustrative interface · actual screenshots to follow.</figcaption>
   </figure>
+  </Screenshot>
   <h2>Explore Zettui</h2>
   <div class="feature-grid">
     {features.map(([symbol,title,description,path]) => <a class="feature" href={url(path)}><span class="symbol" aria-hidden="true">{symbol}</span><strong>{title}</strong><span>{description}</span></a>)}

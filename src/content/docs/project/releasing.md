@@ -1,0 +1,10 @@
+---
+title: "Releasing"
+description: "Release checks and Linux packaging workflow."
+---
+
+Use the [v0.8.1 release checklist](https://github.com/shubhamdutta26/zettui/blob/b6d5bc758620574ecc0a27b21b788879b110387b/docs/RELEASE-CHECKLIST-0.8.1.md). Keep the package version in Cargo.toml and the local zettui entry in Cargo.lock in sync; verify with `cargo check --locked`. Run the required checks, commit, rebase onto main, merge and push. Confirm CI on the exact release commit before creating and pushing the matching annotated tag. The tag triggers Linux packaging; verify published assets and checksums before announcing the release. Record any deferred manual tests rather than claiming they passed.
+
+Local packaging requires a static musl binary, binutils and optional dpkg-deb/rpmbuild. Run `bash scripts/package-linux.sh target/x86_64-unknown-linux-musl/release/zettui X.Y.Z`. Outputs are in `dist/`; verify with `(cd dist && sha256sum -c SHA256SUMS)`. The config example is installed as documentation, never as a user's live configuration. Packages include README, license and the example configuration, not the full `docs/` tree; consult the repository at the corresponding release tag for the complete guides.
+
+CI also tests packaging before tagging (pull requests, main, or manual workflow runs). Run `bash scripts/verify-linux-packages.sh X.Y.Z` after packaging to verify checksums, package metadata and the extracted tar/Debian/RPM binaries without installing them. Use `--available` only for local checks when a package tool is absent. Native Arch builds and interactive behavior are manual checks.

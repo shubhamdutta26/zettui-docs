@@ -37,6 +37,9 @@ export default defineConfig({
         "slug": "guide/workspace"
       },
       {
+        "slug": "guide/buffers-sessions"
+      },
+      {
         "slug": "guide/vim-editing"
       },
       {
@@ -49,7 +52,33 @@ export default defineConfig({
         "slug": "guide/research-tools"
       },
       {
+        "slug": "guide/document-export"
+      },
+      {
         "slug": "guide/writing-analytics"
+      }
+    ]
+  },
+  {
+    "label": "Tutorials",
+    "items": [
+      {
+        "slug": "tutorials/first-vault"
+      },
+      {
+        "slug": "tutorials/connected-notes"
+      },
+      {
+        "slug": "tutorials/research-workflow"
+      },
+      {
+        "slug": "tutorials/focused-writing"
+      },
+      {
+        "slug": "tutorials/writing-activity"
+      },
+      {
+        "slug": "tutorials/screenshots"
       }
     ]
   },
@@ -67,6 +96,9 @@ export default defineConfig({
       },
       {
         "slug": "reference/cli"
+      },
+      {
+        "slug": "reference/troubleshooting"
       }
     ]
   },
@@ -81,6 +113,12 @@ export default defineConfig({
       },
       {
         "slug": "project/contributing"
+      },
+      {
+        "slug": "project/architecture"
+      },
+      {
+        "slug": "project/releasing"
       }
     ]
   }

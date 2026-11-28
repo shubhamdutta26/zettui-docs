@@ -1,0 +1,36 @@
+---
+title: "From reading to research note"
+description: "Edit YAML metadata, inspect a citation and export a research note."
+---
+import Screenshot from '../../../components/Screenshot.astro';
+
+Start the demo vault as described in [Create your first vault](/zettui-docs/tutorials/first-vault/). The startup command includes a small fictional Better CSL JSON bibliography. No Zotero installation is needed for this exercise.
+
+## 1. Add structured metadata
+
+Open `Research/Reading.md`. In Normal mode press F11 to open the metadata editor. Press `i` and edit the `title` or add a YAML tag. Press Esc, then `:wq` to apply and close the popup. Use `:w` in the main editor to save to disk; applying metadata is not the same as saving the file.
+
+<Screenshot name="metadata" alt="Metadata editor displaying YAML frontmatter in the reading note" caption="YAML metadata editor" />
+
+## 2. Insert and inspect a reference
+
+Move the cursor to the body of the note and press Ctrl+P. Search `Example2026`. Press Ctrl+V to preview the highlighted reference, Esc to return to the picker, and Enter to insert `[@Example2026]`. If necessary, press Esc to return to Normal mode before saving with `:w`.
+
+<Screenshot name="citations" alt="Zotero citation picker showing the fictional Example2026 reference" caption="Citation search" />
+
+In Normal mode, run `:cite-check`. The fictional reference should resolve; the checker only supports the documented subset of bracketed Pandoc citations. The demo reference is not a real publication.
+
+## 3. Export a document
+
+Install Pandoc separately (3.x recommended). To avoid needing a PDF engine for this first export, use HTML. From Normal mode enter `:export`.
+
+1. Use Tab or the arrow keys to select Format, and Left/Right to choose HTML.
+2. Enable Citations using Space on the Citations field.
+3. Set a new destination such as `/tmp/zettui-demo-reading.html` (choose a different unused name if it exists).
+4. Press Enter to export, and inspect the status. After a successful export, Ctrl+O requests opening the output.
+
+<Screenshot name="export" alt="Document export dialog configured for HTML with citations" caption="Pandoc export dialog" />
+
+**Checkpoint:** The exported document contains a resolved demonstration citation. Export uses the live open buffer and does not save or change the original Markdown. Existing output is never overwritten.
+
+See [Research tools](/zettui-docs/guide/research-tools/) and [Document export](/zettui-docs/guide/document-export/) for real Zotero libraries, PDF engines and limitations.

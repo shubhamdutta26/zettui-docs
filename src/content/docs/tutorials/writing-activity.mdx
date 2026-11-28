@@ -1,0 +1,25 @@
+---
+title: "Review your writing activity"
+description: "Explore the analytics dashboard without affecting your regular writing statistics."
+---
+import Screenshot from '../../../components/Screenshot.astro';
+
+Use the isolated demo workspace from [Create your first vault](/zettui-docs/tutorials/first-vault/). The demo startup command sets `XDG_STATE_HOME`, so demo analytics are separate from your normal Zettui installation.
+
+## 1. Generate some activity
+
+Open `Ideas.md`, press `i`, and type a few sentences. Press Esc and save with `:w`. Opening a note or moving the cursor alone does not create writing activity.
+
+## 2. Explore the dashboard
+
+Press F10. Select `1` for Overview, `2` for Month and `3` for Year. Use `h`/`l` and `j`/`k` to move through the calendar, `[`/`]` to change periods and `t` to return to today. Press Ctrl+G to cycle themes without leaving the dashboard. Esc closes it.
+
+<Screenshot name="analytics-month" alt="Writing analytics dashboard showing monthly activity in the demo workspace" caption="Monthly writing activity" />
+
+## 3. Interpret the counts
+
+Words added and deleted are gross editing activity, not the final length of your notes. YAML, Markdown syntax, and accepted insertions count; undo and redo can add activity as well. Discarding edits does not erase recorded activity. The dashboard is installation-wide, so the isolated demo state is useful for testing.
+
+**Checkpoint:** After typing, the dashboard should show activity for the current local day. A freshly created demo may have little or no historical activity.
+
+See [Writing analytics](/zettui-docs/guide/writing-analytics/) for goals, historical imports and snapshot exchange. Physical multi-computer exchange has not yet been manually tested by the maintainer.

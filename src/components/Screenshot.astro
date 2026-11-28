@@ -1,0 +1,31 @@
+---
+interface Props {
+  name: string;
+  lightName?: string;
+  alt: string;
+  caption: string;
+}
+const { name, lightName, alt, caption } = Astro.props;
+const images = import.meta.glob<string>('../assets/screenshots/*.png', { eager: true, query: '?url', import: 'default' });
+const dark = images[`../assets/screenshots/${name}.png`];
+const light = lightName ? images[`../assets/screenshots/${lightName}.png`] : undefined;
+---
+{(dark || light) ? (
+  <figure class="capture">
+    {dark && <a href={dark} class:list={['capture-link', { 'dark-variant': Boolean(light) }]}><img src={dark} alt={alt} loading="lazy" decoding="async" /></a>}
+    {light && <a href={light} class:list={['capture-link', { 'light-variant': Boolean(dark) }]}><img src={light} alt={alt} loading="lazy" decoding="async" /></a>}
+    <figcaption>{caption} · Select the image to view at full size.</figcaption>
+  </figure>
+) : Astro.slots.has('default') ? <slot /> : (
+  <p class="pending"><strong>{caption}</strong> — Screenshot pending.</p>
+)}
+<style>
+.capture { margin: 1.25rem 0; }
+.capture-link { display: block; }
+.capture img { display: block; width: 100%; height: auto; border: 1px solid var(--sl-color-gray-5); border-radius: .5rem; }
+.capture figcaption, .pending { color: var(--sl-color-gray-2); font-size: .85rem; margin-top: .5rem; }
+.light-variant { display: none; }
+:global(:root[data-theme='light']) .dark-variant { display: none; }
+:global(:root[data-theme='light']) .light-variant { display: block; }
+.pending { border-left: 2px solid var(--sl-color-gray-5); padding: .5rem .8rem; }
+</style>

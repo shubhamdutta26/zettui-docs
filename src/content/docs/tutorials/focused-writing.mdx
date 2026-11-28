@@ -1,0 +1,36 @@
+---
+title: "Build a focused writing session"
+description: "Use Zen, Focus and the command palette for distraction-free writing."
+---
+import Screenshot from '../../../components/Screenshot.astro';
+
+Open `Ideas.md` in the demo vault. Make sure you are in Normal mode.
+
+## 1. Arrange your editor
+
+Press F2 to toggle the file browser while editing, F4 to toggle the Outline and F8 to open the command palette. Search `zen` and select the relevant toggle, or use `Space z` from Normal mode. Zen hides side panels and centers the editor.
+
+<Screenshot name="commands" alt="Command palette listing commands matching zen" caption="Global command palette" />
+
+## 2. Choose a writing mode
+
+| Action | Normal-mode keys |
+| --- | --- |
+| Toggle Zen | `Space z` |
+| Focus current line | `Space 1` |
+| Focus current paragraph | `Space 2` |
+| Focus current section | `Space 3` |
+| Disable focus | `:focus off` |
+| Toggle experimental Typewriter | `Space t` |
+
+Try `Space 2` to dim other paragraphs, then press `i` and write. These options change the presentation, not the Markdown text. Typewriter centering is approximate on wrapped lines.
+
+<Screenshot name="zen" alt="Centered Markdown editor in Zen mode with paragraph focus" caption="Zen and paragraph focus" />
+
+## 3. Return to your workspace
+
+Press Esc and enter `:focus off`. Use `Space z` again to leave Zen and `:w` to save. If you enabled Typewriter, toggle it off with `Space t`.
+
+**Checkpoint:** You can change the writing layout without altering note contents.
+
+Next: [Review your writing activity](/zettui-docs/tutorials/writing-activity/).

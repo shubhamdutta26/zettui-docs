@@ -1,0 +1,41 @@
+---
+title: "Create your first vault"
+description: "Practice file navigation, editing and saving in an isolated demo workspace."
+---
+import Screenshot from '../../../components/Screenshot.astro';
+
+You will create a small Markdown vault, edit a note and switch between open buffers. All tutorials use Zettui v0.8.1.
+
+## 1. Start the demo workspace
+
+From the root of the documentation repository, run the following with Zettui installed:
+
+```bash
+bash examples/demo-vault.sh
+```
+
+The script creates a fresh temporary workspace, a separate configuration and statistics directory, and a fictional bibliography. It prints a shell command to open the workspace. Copy that command into your terminal. To use a custom Zettui binary, replace `zettui` in the printed command with its absolute path.
+
+<Screenshot name="workspace-dark" lightName="workspace-light" alt="Files, Markdown editor and outline in the Zettui workspace" caption="Workspace in Everforest" />
+
+## 2. Edit and save a note
+
+1. In Files, select `Welcome.md` with `j` or `k`. Press Enter.
+2. Press `G` to move to the end, then `i` to enter Insert mode. Add a short sentence, such as `Ideas become clearer when I write them down.`
+3. Press Esc, type `:w` and press Enter. The note is saved as an ordinary Markdown file.
+4. Press F4 if the Outline is hidden. F6 focuses the Outline; Esc returns to the editor.
+5. Press F7, type `Next steps`, then Enter to jump to the matching heading.
+
+## 3. Work with two notes
+
+Type `:hide` and press Enter to return to Files without closing the note. Select `Ideas.md` and open it. Press F5 to choose between the two open buffers. Press Esc to cancel the picker, or Enter to activate its selection. In Normal mode, `]b` and `[b` switch buffers directly.
+
+<Screenshot name="buffers" alt="Fuzzy buffer picker showing two open demo notes" caption="Switching open buffers" />
+
+## 4. Save and finish
+
+Use `:wa` to save all modified notes; use `:wqa` to save and quit. Zettui will not exit if a save fails and modified buffers remain. To resume the demo, reuse the printed startup command.
+
+**Checkpoint:** Both notes remain plain Markdown files, and you can switch between them without losing edits.
+
+Next: [Connect and search your notes](/zettui-docs/tutorials/connected-notes/).

@@ -1,0 +1,33 @@
+---
+title: "Connect and search notes"
+description: "Create wiki links, follow backlinks and search a Markdown vault."
+---
+import Screenshot from '../../../components/Screenshot.astro';
+
+Use the demo workspace from the [first vault tutorial](/zettui-docs/tutorials/first-vault/).
+
+## 1. Create a connection
+
+Open `Welcome.md`. In Normal mode, go to the end and enter Insert mode. Type two opening square brackets (`[[`). Search for `Ideas`, select the matching note and press Enter. Press Esc, then save with `:w`.
+
+<Screenshot name="wiki-links" alt="Wiki-link completion picker filtered to Ideas" caption="Wiki-link completion" />
+
+## 2. Follow the connection
+
+From the saved note, press Ctrl+O to list outgoing links. Select `Ideas.md` and press Enter. In that note, Ctrl+B lists backlinks; the saved `Welcome.md` link should appear. Ctrl+T returns to a previously linked note.
+
+## 3. Find saved content
+
+| Goal | Key | Example query |
+| --- | --- | --- |
+| Search all saved notes | Ctrl+F | `hypothesis` |
+| Search YAML tags | Alt+T | `research` |
+| Search within an open note (Normal mode) | `/` | `ideas` |
+
+In vault search, select a result and press Enter to open it. In the editor's `/` search, press Enter to confirm, then `n` or `N` in Normal mode to repeat the search forward or backward.
+
+<Screenshot name="search" alt="Vault text search showing matching demo notes and excerpts" caption="Full-text search" />
+
+**Checkpoint:** You can find notes by saved text or YAML tags and navigate through saved wiki links. Vault search and link indexing do not include unsaved edits; inline hashtags are not YAML tags.
+
+Next: [Research workflow](/zettui-docs/tutorials/research-workflow/).
