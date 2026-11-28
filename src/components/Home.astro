@@ -1,0 +1,64 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path: string) => `${base}/${path}/`;
+const features = [
+  ['⌘', 'Keyboard-first editing', 'Vim-style navigation and editing.', 'guide/vim-editing'],
+  ['[[]]', 'Connected notes', 'Wiki links, backlinks and tags.', 'guide/wiki-links'],
+  ['▤', 'Research toolkit', 'Zotero citations and research workflows.', 'guide/research-tools'],
+  ['▥', 'Writing analytics', 'Explore your writing habits.', 'guide/writing-analytics'],
+  ['◐', 'Make it yours', 'Themes and configurable layouts.', 'reference/themes'],
+  ['›_', 'Command reference', 'Shortcuts at your fingertips.', 'reference/keybindings'],
+];
+---
+<section class="zettui-home" aria-label="About Zettui">
+  <div class="eyebrow">OPEN SOURCE · BUILT WITH RUST <span class="version">v0.8.1</span></div>
+  <p class="intro">A keyboard-first, terminal-native environment for notes, research and connected knowledge. Your files stay on disk.</p>
+  <div class="actions">
+    <a class="primary" href={url('getting-started/quick-start')}>Get started <span aria-hidden="true">→</span></a>
+    <a class="secondary" href={url('getting-started/installation')}>Installation</a>
+  </div>
+  <figure class="terminal" aria-label="Illustrative Zettui terminal interface">
+    <div class="terminal-bar"><span aria-hidden="true">● ● ●</span><span>zettui — research vault</span></div>
+    <div class="terminal-body">
+      <div class="files"><strong>Files</strong><span>▾ Research</span><span>　notes.md</span><span class="selected"> › ideas.md</span><span>▸ Journal</span><span>▸ References</span></div>
+      <div class="editor"><strong># Connected knowledge</strong><p>Ideas grow through connections.</p><p>Link notes using <em>[[wiki links]]</em>.</p><p class="tags">#research #writing</p></div>
+    </div>
+    <div class="terminal-footer">NORMAL　│　ideas.md　│　Markdown</div>
+    <figcaption>Illustrative interface · actual screenshots to follow.</figcaption>
+  </figure>
+  <h2>Explore Zettui</h2>
+  <div class="feature-grid">
+    {features.map(([symbol,title,description,path]) => <a class="feature" href={url(path)}><span class="symbol" aria-hidden="true">{symbol}</span><strong>{title}</strong><span>{description}</span></a>)}
+  </div>
+</section>
+<style>
+.zettui-home { margin-top: .75rem; }
+.eyebrow { color: var(--sl-color-accent-high); font: 600 .72rem var(--sl-font-mono); letter-spacing: .09em; display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; }
+.version { border:1px solid var(--sl-color-gray-5); padding:.2rem .45rem; border-radius:.3rem; letter-spacing:0; }
+.intro { max-width: 42rem; font-size: 1.15rem; color:var(--sl-color-gray-2); line-height:1.7; }
+.actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.5rem 0 2rem; }
+.actions a { border-radius:.45rem; padding:.65rem 1.1rem; text-decoration:none; font-weight:650; display:inline-flex; gap:.5rem; align-items:center; }
+.primary { background:var(--sl-color-accent-high); color:var(--sl-color-black); border:1px solid transparent; }
+.secondary { color:var(--sl-color-white); border:1px solid var(--sl-color-gray-5); }
+.actions a:hover { filter:brightness(.92); }
+.terminal { margin:0; border:1px solid #415449; border-radius:.65rem; overflow:hidden; background:#101612; color:#d0ddd1; font: .8rem/1.7 var(--sl-font-mono); }
+.terminal-bar { display:flex; align-items:center; gap:.8rem; padding:.55rem .8rem; background:#232e26; color:#a9baa9; }
+.terminal-bar span:first-child { color:#8ca78b; font-size:.6rem; white-space:nowrap; }
+.terminal-body { display:grid; grid-template-columns: minmax(0, 31%) minmax(0, 1fr); padding:.55rem; min-height:12rem; }
+.files,.editor { padding:.85rem; border:1px solid #465a48; overflow-wrap:anywhere; }
+.files { display:flex; flex-direction:column; gap:.22rem; }
+.editor { border-left:0; }
+.files strong,.editor strong { color:#b8dd9e; }
+.selected { background:#304334; color:#e1ecd9; }
+.editor p { margin:.8rem 0; color:#d0ddd1; }
+.editor em { color:#dfcc8e; font-style:normal; }
+.editor .tags { color:#a9baa9; }
+.terminal-footer { padding:.4rem .8rem; background:#233026; color:#d0e5c9; }
+figcaption { padding:.4rem .8rem; color:#a9baa9; font-size:.7rem; }
+.feature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-top:1rem; }
+.feature { display:flex; flex-direction:column; gap:.35rem; background:var(--sl-color-bg-sidebar); border:1px solid var(--sl-color-gray-5); padding:1rem; border-radius:.5rem; color:var(--sl-color-white); text-decoration:none; }
+.feature:hover { border-color:var(--sl-color-accent-high); }
+.feature .symbol { color:var(--sl-color-accent-high); font:1.3rem var(--sl-font-mono); }
+.feature span:last-child { color:var(--sl-color-gray-2); font-size:.9rem; }
+@media(max-width: 36rem) { .feature-grid { grid-template-columns:1fr; } .terminal { font-size:.68rem; } .files,.editor { padding:.4rem; } }
+</style>

@@ -1,0 +1,45 @@
+/* Starlight's semantic palette is shared by documentation, search and navigation. */
+:root {
+  --sl-color-accent-low: #263b2b;
+  --sl-color-accent: #7eb985;
+  --sl-color-accent-high: #a8d6a0;
+  --sl-color-white: #e3e9e3;
+  --sl-color-gray-1: #c9d4ca;
+  --sl-color-gray-2: #a8b7ab;
+  --sl-color-gray-3: #85988a;
+  --sl-color-gray-4: #607366;
+  --sl-color-gray-5: #39483e;
+  --sl-color-gray-6: #232e26;
+  --sl-color-black: #101412;
+  --sl-color-bg: #101412;
+  --sl-color-bg-nav: #171d19;
+  --sl-color-bg-sidebar: #171d19;
+  --sl-color-hairline: #344239;
+  --sl-color-hairline-light: #2b352e;
+  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sl-font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', monospace;
+  --sl-content-width: 50rem;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e3ebdd;
+  --sl-color-accent: #356d42;
+  --sl-color-accent-high: #285d36;
+  --sl-color-white: #233229;
+  --sl-color-gray-1: #34483a;
+  --sl-color-gray-2: #4f6555;
+  --sl-color-gray-3: #617568;
+  --sl-color-gray-4: #84988a;
+  --sl-color-gray-5: #c8d6c8;
+  --sl-color-gray-6: #e3ebdd;
+  --sl-color-gray-7: #f0f4ed;
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #f8faf6;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #edf2e9;
+  --sl-color-hairline: #d4ded2;
+  --sl-color-hairline-light: #d4ded2;
+}
+.site-title { font-family:var(--sl-font-mono); font-weight:700; letter-spacing:-.06em; }
+.site-title img { width:1.65rem; height:1.65rem; }
+main:has(.zettui-home) h1#_top { font-size:clamp(2.5rem, 5vw, 4rem); line-height:1.1; letter-spacing:-.055em; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--sl-color-accent-high); outline-offset:3px; }
